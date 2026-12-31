@@ -1,0 +1,85 @@
+/* 3 DEV Plus: glass polish, motion, Pixel 9 Pro XL + desktop */
+:root{--d3-bg:rgba(255,251,244,.86);--d3-ink:#2a2018;--d3-muted:#6f6255;--d3-line:rgba(184,145,84,.28);--d3-card:rgba(255,255,255,.62)}
+html.dark{--d3-bg:rgba(32,26,22,.9);--d3-ink:#f4ece0;--d3-muted:#bcae9d;--d3-line:rgba(214,180,120,.24);--d3-card:rgba(255,255,255,.06)}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip}
+.glass-surface,.glass-elevated{transition:box-shadow .3s ease,border-color .3s ease,background-color .3s ease}
+@media (hover:hover){.glass-surface:hover{box-shadow:0 18px 44px -18px rgba(90,62,24,.32),inset 0 1px 0 rgba(255,255,255,.45);border-color:rgba(184,145,84,.38)}
+ button.glass-elevated:hover,.accent-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}}
+button,a,[role=button]{touch-action:manipulation}
+button:not(:disabled):active{transform:scale(.96)}
+button{transition:transform .18s cubic-bezier(.2,.9,.3,1.4),filter .2s,background-color .2s,box-shadow .2s}
+:focus-visible{outline:2px solid var(--accent,#b89154);outline-offset:2px}
+.accent-btn{position:relative;overflow:hidden}
+.accent-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.accent-btn:hover::after{transform:translateX(120%)}
+.animate-panel>*{animation:d3-rise .45s cubic-bezier(.2,.8,.2,1) backwards}
+.animate-panel>*:nth-child(2){animation-delay:.06s}.animate-panel>*:nth-child(3){animation-delay:.12s}.animate-panel>*:nth-child(n+4){animation-delay:.18s}
+@keyframes d3-rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes d3-pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes d3-fade{from{opacity:0}}
+@keyframes d3-float{50%{transform:translateY(-6px)}}
+@keyframes d3-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes d3-drift{50%{transform:translate3d(6vw,-5vh,0) scale(1.15)}}
+.d3-orbs{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.d3-orbs i{position:absolute;width:36vmax;height:36vmax;border-radius:50%;background:radial-gradient(circle,rgba(228,186,112,.16),transparent 68%);animation:d3-drift 24s ease-in-out infinite}
+.d3-orbs i:nth-child(1){top:-12vmax;left:-10vmax}
+.d3-orbs i:nth-child(2){bottom:-14vmax;right:-8vmax;background:radial-gradient(circle,rgba(186,156,210,.16),transparent 68%);animation-delay:-8s}
+.d3-orbs i:nth-child(3){top:38%;left:44%;background:radial-gradient(circle,rgba(150,190,160,.12),transparent 68%);animation-delay:-16s}
+.d3-fab{position:fixed;z-index:60;right:108px;bottom:calc(22px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:18px;display:grid;place-items:center;color:var(--d3-ink);background:var(--d3-bg);border:1px solid var(--d3-line);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 12px 30px -12px rgba(60,40,15,.45);cursor:pointer;animation:d3-pop .4s backwards}
+.d3-fab[hidden]{display:none}
+.d3-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(30,20,10,.38);backdrop-filter:blur(8px);animation:d3-fade .2s;color:var(--d3-ink)}
+.d3-top{z-index:300}
+.d3-sheet,.d3-dialog{width:min(600px,100%);max-height:min(88dvh,780px);background:var(--d3-bg);border:1px solid var(--d3-line);border-radius:28px;backdrop-filter:blur(28px) saturate(1.5);box-shadow:0 30px 80px -20px rgba(40,25,8,.55),inset 0 1px 0 rgba(255,255,255,.3);animation:d3-pop .36s cubic-bezier(.2,.9,.3,1.2)}
+.d3-sheet{display:flex;flex-direction:column;overflow:hidden}
+.d3-sheet header{display:flex;align-items:center;gap:10px;padding:10px 16px 0}
+.d3-sheet header h3{flex:1;font-size:20px;font-weight:700;margin:0}
+.d3-x{width:44px;height:44px;border-radius:14px;cursor:pointer}
+.d3-tabs{display:flex;gap:6px;padding:10px 16px}
+.d3-tabs button{flex:1;min-height:42px;border-radius:14px;border:1px solid var(--d3-line);font-size:13px;font-weight:600;cursor:pointer}
+.d3-tabs button.on,.d3-primary{background:linear-gradient(135deg,#f0d59f,#b89154);color:#2a1e0e;border-color:transparent}
+.d3-body{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 18px;display:grid;gap:12px}
+.d3-card{background:var(--d3-card);border:1px solid var(--d3-line);border-radius:20px;padding:14px;display:grid;gap:10px;justify-items:start;animation:d3-rise .4s backwards;min-width:0}
+.d3-card h4{margin:0;font-weight:700;font-size:15px}
+.d3-card p,.d3-card ol,.d3-dialog p{margin:0;font-size:13px;line-height:1.5;color:var(--d3-muted)}
+.d3-card ol{padding-left:18px;list-style:decimal}
+.d3-card a{text-decoration:underline}
+.d3-card code{word-break:break-all;color:var(--d3-ink)}
+.d3-row{display:flex;flex-wrap:wrap;gap:8px}.d3-end{justify-content:flex-end;width:100%}
+.d3-btn{min-height:42px;padding:8px 16px;border-radius:14px;border:1px solid var(--d3-line);font-size:13px;font-weight:600;cursor:pointer}
+.d3-btn:disabled{opacity:.45;cursor:default}
+.d3-busy{animation:d3-fade .7s infinite alternate}
+.d3-danger{background:#a94d58;color:#fff;border-color:transparent}
+.d3-input{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--d3-line);background:var(--d3-card);color:var(--d3-ink);padding:8px 14px;font-size:16px}
+.d3-check{display:flex;align-items:center;gap:8px;min-height:40px;font-size:13px}
+.d3-check input{width:20px;height:20px;accent-color:#b89154}
+.d3-list{display:grid;gap:6px;width:100%}
+.d3-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;border-top:1px solid var(--d3-line);padding-top:8px}
+.d3-qr{width:min(220px,100%);background:#fff;border-radius:16px;overflow:hidden}.d3-qr:empty{display:none}
+.d3-dialog{width:min(400px,100%);padding:20px;display:grid;gap:10px;justify-items:center;text-align:center;overflow-y:auto}
+.d3-dialog h3{margin:0;font-size:18px;font-weight:700}
+.d3-buddy{animation:d3-float 3.2s ease-in-out infinite;line-height:0}
+.d3-buddy .d3-eye{transform-box:fill-box;transform-origin:center;animation:d3-blink 4.5s infinite}
+.d3-toast{position:fixed;z-index:400;left:50%;translate:-50% 0;top:calc(14px + env(safe-area-inset-top));max-width:min(440px,92vw);padding:12px 18px;border-radius:16px;background:var(--d3-bg);color:var(--d3-ink);border:1px solid var(--d3-line);backdrop-filter:blur(18px);box-shadow:0 14px 34px -14px rgba(40,25,8,.5);font-size:13px;animation:d3-pop .3s}
+.d3-bad{border-color:#a94d58}
+/* phones: Pixel 9 Pro XL is about 448 x 998 CSS px */
+@media (max-width:1023px){
+ .d3-fab{right:auto;left:14px;bottom:calc(16px + env(safe-area-inset-bottom))}
+ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:600px){
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+ .d3-overlay:not(.d3-top){align-items:flex-end;padding:0}
+ .d3-sheet{border-radius:28px 28px 0 0;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom)}
+}
+@media (pointer:coarse){button[title=Delete],button[aria-label^=Delete],button[aria-label^=Remove]{min-width:40px;min-height:40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.d3-orbs{display:none}}
+/* daily quote */
+.d3-quote{display:flex;align-items:flex-start;gap:4px;margin-top:10px;max-width:640px;padding:10px 10px 10px 14px;border-radius:18px;border:1px solid var(--d3-line);border-left:3px solid #b89154;background:var(--d3-card);backdrop-filter:blur(14px);color:var(--d3-ink)}
+.d3-quote p{flex:1;margin:0;align-self:center;font-family:var(--font-display);font-size:17px;font-style:italic;font-weight:500;line-height:1.4}
+.d3-quote p.d3-in{animation:d3-rise .5s}
+.d3-quote button{width:36px;height:36px;flex:none;border-radius:12px;cursor:pointer;color:var(--d3-muted);font-size:16px}
+.d3-card ul{margin:0;padding-left:18px;list-style:disc;font-size:13px;line-height:1.55;color:var(--d3-muted)}
+.d3-tabs button{padding:0 4px}
+
+@media(max-width:600px){main div.flex.items-center.gap-2.shrink-0{flex-wrap:wrap;flex-shrink:1;min-width:0;max-width:100%}}
