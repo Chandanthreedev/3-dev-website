@@ -1,4 +1,4 @@
-package com.threedev.tracker
+﻿package com.threedev.tracker
 
 import android.app.Activity
 import android.app.PendingIntent
@@ -182,5 +182,4 @@ class QuickWidget : AppWidgetProvider() {
         }
     }
 }
-EOF
-echo done
+
