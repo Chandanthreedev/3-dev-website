@@ -1,0 +1,11 @@
+3 DEV TRACKER – ANDROID + WEB
+
+Build (JDK 17 + Android SDK required):
+  gradle -p android assembleDebug
+
+APK output:
+  android/app/build/outputs/apk/debug/app-debug.apk
+
+Install the APK on your Pixel, open 3 DEV Tracker once, then long-press the home screen > Widgets > 3 DEV Tracker > drag "3 DEV Quick Add" onto the home screen.
+
+The native widget stores submissions durably in Android Room. Open the 3 DEV app to process queued entries through the existing Smart Assistant engine. See IMPLEMENTATION-NOTES.md for the architecture boundary.
