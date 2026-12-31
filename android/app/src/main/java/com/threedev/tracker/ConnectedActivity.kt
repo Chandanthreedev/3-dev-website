@@ -15,6 +15,9 @@ import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.concurrent.thread
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
  * 3 DEV Connected Apps — a genuine integration hub.
@@ -156,7 +159,7 @@ class ConnectedActivity : Activity() {
             { startActivity(Intent(this, HealthActivity::class.java)) },
             {
                 if (androidx.health.connect.client.HealthConnectClient.getSdkStatus(this) == androidx.health.connect.client.HealthConnectClient.SDK_AVAILABLE) {
-                    androidx.health.connect.client.HealthConnectClient.getOrCreate(this).permissionController.revokeAllPermissions()
+                    CoroutineScope(Dispatchers.Main).launch { androidx.health.connect.client.HealthConnectClient.getOrCreate(this@ConnectedActivity).permissionController.revokeAllPermissions() }
                 }
                 prefs.edit().putString("health_last_sync", null).putString("health_last_error", null).apply()
                 rebuild()

@@ -28,7 +28,7 @@ object Widgets {
             v.setOnClickPendingIntent(id, PendingIntent.getActivity(c, id, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
         }
         bind(R.id.mic, "", true); bind(R.id.money, ""); bind(R.id.note, "Add a note: ")
-        bind(R.id.event, "Schedule "); bind(R.id.task, "Add a task: ")
+        bind(R.id.task, "Add a task: ")
         v.setOnClickPendingIntent(R.id.open, PendingIntent.getActivity(c, 1, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
         if (layout == R.layout.widget) return v
         val s = JSONObject(c.getSharedPreferences("widget", Context.MODE_PRIVATE).getString("summary", null) ?: "{}")
@@ -38,7 +38,6 @@ object Widgets {
         val hello = if (h < 12) "Good morning" else if (h < 17) "Good afternoon" else "Good evening"
         v.setTextViewText(R.id.open, "3 DEV · " + SimpleDateFormat("d MMM", Locale.getDefault()).format(now))
         v.setTextViewText(R.id.fin, if (fresh) "In ₹${s.optLong("income")}   Out ₹${s.optLong("expense")}" else "Open app to refresh")
-        v.setTextViewText(R.id.info, if (fresh) "${s.optInt("tasks")} tasks today · ${s.optInt("notes")} notes" else "")
         v.setTextViewText(R.id.net, if (fresh) "Net today ₹${s.optLong("income") - s.optLong("expense")}" else "")
         v.setTextViewText(R.id.nexttask, if (fresh) s.optString("taskList").lineSequence().first().ifEmpty { "No task today" } else "Open app to refresh")
         v.setTextViewText(R.id.nextevent, if (fresh) s.optString("events").lineSequence().first().ifEmpty { "No upcoming event" } else "")
