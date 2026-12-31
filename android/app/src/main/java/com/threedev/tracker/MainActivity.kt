@@ -16,6 +16,7 @@ class MainActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val loader = WebViewAssetLoader.Builder().addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this)).build()
+        if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 9)
         web = WebView(this); web.fitsSystemWindows = true; setContentView(web)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
@@ -47,6 +48,11 @@ class MainActivity : Activity() {
     override fun onRestart() { super.onRestart(); web.evaluateJavascript("window.__d3drain&&window.__d3drain()", null) }
     @Deprecated("Deprecated in Java") override fun onBackPressed() { if (web.canGoBack()) web.goBack() else super.onBackPressed() }
     inner class Bridge {
+        @JavascriptInterface fun snapshot(json: String) = java.io.File(filesDir, "snapshot.json").writeText(json).also { Reminders.schedule(this@MainActivity) }
+        @JavascriptInterface fun restoreData() = java.io.File(filesDir, "restore.json").let { if (it.exists()) it.readText() else "" }
+        @JavascriptInterface fun restoreDone(msg: String) { java.io.File(filesDir, "restore.json").delete(); say(msg) }
+        @JavascriptInterface fun health() = getSharedPreferences("widget", MODE_PRIVATE).getString("health", "") ?: ""
+        @JavascriptInterface fun connected() = startActivity(Intent(this@MainActivity, ConnectedActivity::class.java))
         @JavascriptInterface fun summary(json: String) {
             getSharedPreferences("widget", MODE_PRIVATE).edit().putString("summary", json).apply()
             Widgets.refresh(this@MainActivity)

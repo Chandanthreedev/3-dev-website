@@ -110,12 +110,15 @@ class QuickAddActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         title = "3 DEV Quick Add"
-        val prefix = intent.getStringExtra("prefix") ?: ""
+        val shared = if (intent.action == Intent.ACTION_SEND) intent.getStringExtra(Intent.EXTRA_TEXT) else null
+        val prefix = if (shared != null) "Add a note: " else intent.getStringExtra("prefix") ?: ""
         box = EditText(this).apply {
             hint = if (prefix.isNotEmpty()) "$prefix..." else "e.g. Received ₹5,000 salary"
             minLines = 3
             setSingleLine(false)
         }
+        // keep shared text as one note, never as separate commands
+        shared?.let { box.setText(it.replace(Regex("[.!?;]+\\s+|\\n+"), " — ")) }
         val voice = Button(this).apply {
             text = "🎙 Speak"
             setOnClickListener {

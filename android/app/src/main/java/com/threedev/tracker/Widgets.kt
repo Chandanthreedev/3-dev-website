@@ -36,11 +36,12 @@ object Widgets {
         val fresh = s.optString("date") == SimpleDateFormat("yyyy-MM-dd", Locale.US).format(now)
         val h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         val hello = if (h < 12) "Good morning" else if (h < 17) "Good afternoon" else "Good evening"
-        v.setTextViewText(R.id.open, "3 DEV  ·  $hello, " + SimpleDateFormat("d MMM", Locale.getDefault()).format(now))
+        v.setTextViewText(R.id.open, "3 DEV · " + SimpleDateFormat("d MMM", Locale.getDefault()).format(now))
         v.setTextViewText(R.id.fin, if (fresh) "In ₹${s.optLong("income")}   Out ₹${s.optLong("expense")}" else "Open app to refresh")
         v.setTextViewText(R.id.info, if (fresh) "${s.optInt("tasks")} tasks today · ${s.optInt("notes")} notes" else "")
-        if (layout == R.layout.widget_full) v.setTextViewText(R.id.list,
-            if (fresh) listOf(s.optString("taskList"), s.optString("events")).filter { it.isNotEmpty() }.joinToString("\n") else "")
+        v.setTextViewText(R.id.net, if (fresh) "Net today ₹${s.optLong("income") - s.optLong("expense")}" else "")
+        v.setTextViewText(R.id.nexttask, if (fresh) s.optString("taskList").lineSequence().first().ifEmpty { "No task today" } else "Open app to refresh")
+        v.setTextViewText(R.id.nextevent, if (fresh) s.optString("events").lineSequence().first().ifEmpty { "No upcoming event" } else "")
         return v
     }
 }

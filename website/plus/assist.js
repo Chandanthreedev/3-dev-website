@@ -92,3 +92,8 @@ window.__d3routines=function(list){
 var here=null,popping=false;
 window.__d3nav=function(tab,set){window.onpopstate=function(e){popping=true;set((e.state&&e.state.d3)||'home')};if(here===null)history.replaceState({d3:tab},'');else if(here!==tab&&!popping)history.pushState({d3:tab},'');popping=false;here=tab};
 })();
+
+/* Restore adds missing records only; it never overwrites */
+window.__d3merge=function(S,B){var n=Object.assign({},S),added=0;
+['transactions','accounts','notes','tasks','events','reminders','goals'].forEach(function(k){var have={};(S[k]||[]).forEach(function(x){have[x.id]=1});var more=(B[k]||[]).filter(function(x){return x&&x.id&&!have[x.id]});if(more.length){n[k]=(S[k]||[]).concat(more);added+=more.length}});
+var L=Object.assign({},S.dailyLogs);Object.keys(B.dailyLogs||{}).forEach(function(d){if(!L[d]){L[d]=B.dailyLogs[d];added++}});n.dailyLogs=L;return{state:n,added:added}};

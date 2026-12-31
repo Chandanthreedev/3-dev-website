@@ -5,6 +5,14 @@
   <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.health.READ_STEPS"/>
+<uses-permission android:name="android.permission.health.READ_DISTANCE"/>
+<uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
+<uses-permission android:name="android.permission.health.READ_HEART_RATE"/>
+<uses-permission android:name="android.permission.health.READ_SLEEP"/>
+<uses-permission android:name="android.permission.health.READ_EXERCISE"/>
+<uses-permission android:name="android.permission.health.READ_WEIGHT"/>
+<queries><package android:name="com.google.android.apps.healthdata"/></queries>
   <application
       android:name=".ThreeDevApp"
       android:label="3 DEV Tracker"
@@ -21,21 +29,32 @@
         <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
     </activity>
+    <activity android:name=".HealthActivity" android:exported="true">
+      <intent-filter><action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/></intent-filter>
+    </activity>
+    <activity-alias android:name=".HealthUsage" android:exported="true" android:targetActivity=".HealthActivity" android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+      <intent-filter><action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/><category android:name="android.intent.category.HEALTH_PERMISSIONS"/></intent-filter>
+    </activity-alias>
+    <activity android:name=".ConnectedActivity" android:exported="false"/>
     <activity android:name=".QuickAddActivity"
+        android:exported="true"
         android:theme="@android:style/Theme.DeviceDefault.Dialog"
         android:excludeFromRecents="true"
-        android:taskAffinity=""/>
+        android:taskAffinity="">
+      <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/></intent-filter>
+    </activity>
     <receiver android:name=".QuickWidget"
         android:exported="true"
         android:permission="android.permission.BIND_APPWIDGET"
-        android:label="3 DEV Quick Action">
+        android:label="3 DEV Quick Action Mini">
       <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
       </intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
     </receiver>
-    <receiver android:name=".DashboardWidget" android:exported="true" android:label="3 DEV Smart Dashboard"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/dash_info"/></receiver>
-    <receiver android:name=".FullWidget" android:exported="true" android:label="3 DEV Full Dashboard"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/full_info"/></receiver>
+    <receiver android:name=".DashboardWidget" android:exported="true" android:label="3 DEV Finance Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/dash_info"/></receiver>
+    <receiver android:name=".FullWidget" android:exported="true" android:label="3 DEV Daily Focus Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/full_info"/></receiver>
+    <receiver android:name=".ReminderReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter></receiver>
     <receiver android:name=".ConnectivityReceiver" android:exported="true">
       <intent-filter>
         <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>

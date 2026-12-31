@@ -9,8 +9,8 @@
     <meta property="og:description" content="3 DEV — Unified Personal Life OS with 2027 Planner, Finance Suite, Personal Locker, Notes, Calendar, Goals, Lifestyle, Documents, and Smart Assistant." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#F7F2EA" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1A1512" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0E0C0A" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0C0A" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -21,8 +21,9 @@
     <script>
       (function () {
         try {
+          document.documentElement.classList.add('dark');
           var t = localStorage.getItem('3dev_theme') || localStorage.getItem('3dev_tracker_theme');
-          if (t === 'dark') document.documentElement.classList.add('dark');
+          if (t === 'light') document.documentElement.classList.remove('dark');
         } catch (e) {}
       })();
     </script>
