@@ -27,8 +27,9 @@ function add(S,key,item,same,label){
  if((S[key]||[]).some(same))return{status:'info',reply:'Already saved, not duplicated: '+label};
  var n=Object.assign({},S);n[key]=[item].concat(S[key]||[]);return ok(label,n)}
 function log(S,date,change){var L=Object.assign({},S.dailyLogs),b={date:date,priorities:['','',''],mood:4,energy:4,waterGlasses:0,waterGoalGlasses:16,waterMl:0,steps:0,stepsGoal:8000,calories:0,caloriesGoal:400,caloriesBurned:0,sleepHours:0,focusMinutes:0,proteinGrams:0,fibreGrams:0,studyHours:0,gratitude:'',reflection:'',tomorrowNote:''};var e=Object.assign(b,L[date]);change(e);L[date]=e;return Object.assign({},S,{dailyLogs:L})}
+function money(s){return s.replace(/(\d),(?=\d)/g,'$1').replace(/\b(\d+(?:\.\d+)?) ?(k|thousand|lakhs?|lacs?|crores?)\b/gi,function(a,n,u){u=u.toLowerCase();return String(Math.round(n*(u[0]=='l'?1e5:u[0]=='c'?1e7:1e3)))})}
 function one(engine,raw,S,opts){
- var c=fix(raw).replace(/^(please|also|then|and)\s+/i,''),m,w=when(c),t=w.text,low=c.toLowerCase();
+ var c=money(fix(raw)).replace(/^(please|also|then|and)\s+/i,''),m,w=when(c),t=w.text,low=c.toLowerCase();
  var title=function(re){var s=t.replace(re,'').replace(/^\W*(to|that|about|for|on)\s+/i,'').replace(/\s+(on|at|by|for)$/i,'').trim();return s.charAt(0).toUpperCase()+s.slice(1)};
  if(/^(delete|remove|clear|reset|wipe|erase|open|go to|show|view|check|how much|what|list|lock)\b/i.test(c))return engine(c,S,opts);
  if((m=/^(?:(?:add|save|write) (?:a |this )?(?:(?:to (?:my )?)?notes?|down)|add (.+) to (?:my )?notes?$|note(?: down)?|write down)\b[\s:,-]*(?:that )?/i.exec(c))){
@@ -46,7 +47,9 @@ function one(engine,raw,S,opts){
   var old={};S.transactions.forEach(function(x){old[x.id]=1});
   var tx=r.mutatedState.transactions.filter(function(x){return !old[x.id]})[0];
   if(tx){if(!/\bagain\b/i.test(low)&&S.transactions.some(function(x){return x.date===w.date&&x.amount===tx.amount&&x.type===tx.type&&x.note===tx.note}))return{status:'info',reply:'Same entry already recorded. Add the word "again" to record it twice: '+raw};
-   tx.date=w.date;r.reply='Recorded '+tx.type+' of ₹'+v.toLocaleString('en-IN')+' ('+tx.category+') on '+w.date}
+   tx.date=w.date;
+    var cm=[[/\bsalary\b/,'Salary'],[/\b(food|lunch|dinner|breakfast|groceries|grocery|coffee|tea)\b/,'Food'],[/\b(electricity|water bill|gas bill|internet|recharge|rent|bill)\b/,'Bills & Utilities'],[/\b(shopping|clothes)\b/,'Shopping'],[/\b(petrol|diesel|fuel|cab|auto|bus|metro)\b/,'Transport']].filter(function(p){return p[0].test(low)})[0];
+    if(cm)tx.category=cm[1];r.reply='Recorded '+tx.type+' of ₹'+v.toLocaleString('en-IN')+' ('+tx.category+') on '+w.date}
   return r}
  if(!future&&(m=/\b(?:drank|had)\b.*?(\d+(?:\.\d+)?) ?(ml|l\b|lit(?:re|er)s?|glass(?:es)?)(?: of)?(?: water)?/i.exec(c))&&/water|ml|lit/i.test(m[0])){
   var ml=Math.round(+m[1]*(/^ml/i.test(m[2])?1:/^g/i.test(m[2])?250:1000));

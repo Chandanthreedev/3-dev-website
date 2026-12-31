@@ -47,6 +47,10 @@ class MainActivity : Activity() {
     override fun onRestart() { super.onRestart(); web.evaluateJavascript("window.__d3drain&&window.__d3drain()", null) }
     @Deprecated("Deprecated in Java") override fun onBackPressed() { if (web.canGoBack()) web.goBack() else super.onBackPressed() }
     inner class Bridge {
+        @JavascriptInterface fun summary(json: String) {
+            getSharedPreferences("widget", MODE_PRIVATE).edit().putString("summary", json).apply()
+            Widgets.refresh(this@MainActivity)
+        }
         @JavascriptInterface fun pending() = Queue.all(this@MainActivity).toString()
         @JavascriptInterface fun done(ids: String, msg: String) { Queue.remove(this@MainActivity, JSONArray(ids)); say(msg) }
         @JavascriptInterface fun saveFile(name: String, data: String) {

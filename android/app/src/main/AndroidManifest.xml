@@ -8,6 +8,8 @@
   <application
       android:name=".ThreeDevApp"
       android:label="3 DEV Tracker"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher_round"
       android:allowBackup="true"
       android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
     <activity android:name=".MainActivity"
@@ -26,12 +28,14 @@
     <receiver android:name=".QuickWidget"
         android:exported="true"
         android:permission="android.permission.BIND_APPWIDGET"
-        android:label="3 DEV Quick Add">
+        android:label="3 DEV Quick Action">
       <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
       </intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
     </receiver>
+    <receiver android:name=".DashboardWidget" android:exported="true" android:label="3 DEV Smart Dashboard"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/dash_info"/></receiver>
+    <receiver android:name=".FullWidget" android:exported="true" android:label="3 DEV Full Dashboard"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/full_info"/></receiver>
     <receiver android:name=".ConnectivityReceiver" android:exported="true">
       <intent-filter>
         <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>

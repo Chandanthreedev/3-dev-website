@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp" android:background="@drawable/glass">
+<TextView android:id="@+id/open" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="3 DEV" android:textColor="#E8CD8A" android:textStyle="bold" android:letterSpacing="0.05"/>
+<TextView android:id="@+id/fin" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Open app to load" android:textColor="#E8CD8A" android:textSize="18sp" android:paddingTop="4dp"/>
+<TextView android:id="@+id/info" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="#E8CD8A" android:textSize="12sp" android:paddingBottom="4dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<TextView android:id="@+id/mic" android:layout_width="0dp" android:layout_height="48dp" android:text="🎙" android:textColor="#E8CD8A" android:layout_weight="1" android:gravity="center" android:textSize="12sp" android:background="@drawable/chip" android:layout_margin="2dp"/>
+<TextView android:id="@+id/money" android:layout_width="0dp" android:layout_height="48dp" android:text="₹" android:textColor="#E8CD8A" android:layout_weight="1" android:gravity="center" android:textSize="12sp" android:background="@drawable/chip" android:layout_margin="2dp"/>
+<TextView android:id="@+id/note" android:layout_width="0dp" android:layout_height="48dp" android:text="Note" android:textColor="#E8CD8A" android:layout_weight="1" android:gravity="center" android:textSize="12sp" android:background="@drawable/chip" android:layout_margin="2dp"/>
+<TextView android:id="@+id/event" android:layout_width="0dp" android:layout_height="48dp" android:text="Event" android:textColor="#E8CD8A" android:layout_weight="1" android:gravity="center" android:textSize="12sp" android:background="@drawable/chip" android:layout_margin="2dp"/>
+<TextView android:id="@+id/task" android:layout_width="0dp" android:layout_height="48dp" android:text="Task" android:textColor="#E8CD8A" android:layout_weight="1" android:gravity="center" android:textSize="12sp" android:background="@drawable/chip" android:layout_margin="2dp"/>
+</LinearLayout>
+</LinearLayout>

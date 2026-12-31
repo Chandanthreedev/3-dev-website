@@ -16,7 +16,7 @@ async function drain(){
    var item=q[i];
    try{
     var result=run(item.text,S,{});
-    if(!result.mutatedState&&result.status!=='info')result=run('Add a note: '+item.text,S,{});
+    if(!result.mutatedState&&result.status!=='info'){result=run('Add a note: '+item.text,S,{});result.reply='Not understood as a command. Kept as a note: '+item.text;}
     if(result.mutatedState)S=result.mutatedState;
     if(result.mutatedState||result.status==='info'){
      done.push(item.id);messages.push(result.reply||'Added to 3 DEV');
@@ -34,7 +34,12 @@ async function drain(){
  }catch(error){console.error('3 DEV Quick Add sync failed; entries retained for retry',error); scheduleRetry();}
  finally{busy=false}
 }
-window.__d3drain=drain;addEventListener('load',function(){setTimeout(drain,800)});
+window.__d3drain=drain;
+var last='';setInterval(function(){var S=window.__dev3cur;if(!S)return;var n=new Date(),d=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+var sum=function(t){return (S.transactions||[]).filter(function(x){return x.date===d&&x.type===t}).reduce(function(a,x){return a+(+x.amount||0)},0)};
+var tk=(S.tasks||[]).filter(function(x){return !x.done&&x.date===d}),ev=(S.events||[]).filter(function(x){return x.date>=d}).sort(function(a,b){return (a.date+a.startTime).localeCompare(b.date+b.startTime)});
+var j=JSON.stringify({date:d,income:sum('income'),expense:sum('expense'),notes:(S.notes||[]).length,tasks:tk.length,taskList:tk.slice(0,3).map(function(x){return '• '+x.title}).join('\n'),events:ev.slice(0,3).map(function(x){return x.date.slice(5)+'  '+x.title}).join('\n')});
+if(j!==last){last=j;N.summary(j)}},3000);addEventListener('load',function(){setTimeout(drain,800)});
 addEventListener('online',function(){retryDelay=1200;drain();});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(a&&/^(blob|data):/.test(a.href)){e.preventDefault();save(a)}},true);
 var click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.download&&/^(blob|data):/.test(this.href))return save(this);click.call(this)};

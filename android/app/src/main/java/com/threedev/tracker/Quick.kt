@@ -1,4 +1,4 @@
-﻿package com.threedev.tracker
+package com.threedev.tracker
 
 import android.app.Activity
 import android.app.PendingIntent
@@ -64,7 +64,6 @@ abstract class QuickDatabase : RoomDatabase() {
         fun get(context: Context): QuickDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, QuickDatabase::class.java, "3dev-local.db")
                 .addMigrations(MIGRATION_1_2)
-                .fallbackToDestructiveMigration()
                 .build().also { instance = it }
         }
     }
@@ -124,6 +123,7 @@ class QuickAddActivity : Activity() {
                     startActivityForResult(
                         Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                            .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
                             .putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak your 3 DEV entry"), 1)
                 } catch (_: ActivityNotFoundException) { toast("Voice input is not available on this device") }
             }
@@ -134,7 +134,8 @@ class QuickAddActivity : Activity() {
                 val t = box.text.toString().trim()
                 if (t.isEmpty()) toast("Type or speak something first")
                 else if (Queue.add(this@QuickAddActivity, prefix + t, if (prefix.isNotEmpty()) prefix else null)) {
-                    toast("Saved securely on this phone. Open 3 DEV to file and sync it.")
+                    toast("Queued. Processing in 3 DEV…")
+                    startActivity(Intent(this@QuickAddActivity, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     finish()
                 } else toast("This entry was already submitted recently, or could not be saved")
             }
@@ -146,40 +147,16 @@ class QuickAddActivity : Activity() {
             addView(voice)
             addView(save)
         })
+        if (b == null && intent.getBooleanExtra("voice", false)) voice.performClick()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 1 && resultCode == RESULT_OK) {
-            data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { box.setText(it) }
+            data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { box.setText(it.trim().replaceFirstChar { c -> c.uppercase() }.trimEnd('.') + ".") }
         }
     }
 
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_LONG).show()
-}
-
-class QuickWidget : AppWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        ids.forEach { widgetId ->
-            val views = RemoteViews(context.packageName, R.layout.widget)
-            fun bind(viewId: Int, requestCode: Int, intent: Intent) {
-                val pending = PendingIntent.getActivity(
-                    context, requestCode, intent,
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-                views.setOnClickPendingIntent(viewId, pending)
-            }
-            fun quick(prefix: String) = Intent(context, QuickAddActivity::class.java)
-                .putExtra("prefix", prefix)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            bind(R.id.entry, widgetId * 10, quick(""))
-            bind(R.id.money, widgetId * 10 + 1, quick(""))
-            bind(R.id.note, widgetId * 10 + 2, quick("Add a note: "))
-            bind(R.id.event, widgetId * 10 + 3, quick("Schedule "))
-            bind(R.id.task, widgetId * 10 + 4, quick("Add a planner task: "))
-            bind(R.id.assistant, widgetId * 10 + 5, Intent(context, MainActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-            manager.updateAppWidget(widgetId, views)
-        }
-    }
 }
 
