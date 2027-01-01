@@ -79,6 +79,15 @@ html.dark .dh-c{background:rgba(255,255,255,.07)}
 .dh-input{width:100%;min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--h-line,rgba(212,176,100,.3));background:transparent;color:inherit;font-size:16px}
 .dh-row{display:flex;align-items:center;gap:10px;font-size:13px;min-height:30px}.dh-row span{flex:1;min-width:0;overflow-wrap:anywhere}.dh-row small{font-size:11px;color:var(--h-muted)}
 .dh-tick{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--h-gold);background:transparent}
+.dh-tick.done{background:linear-gradient(135deg,#e2c078,#b89154);border-color:transparent}
+.dh-ticks{display:flex;gap:6px}
+.dh-ticks .dh-tick{width:18px;height:18px;cursor:default}
+.dh-ticks .dh-tick.done{pointer-events:auto;cursor:pointer}
+.dh-ticks .dh-tick.done::after{content:'✓';font-size:11px;line-height:1;display:block;text-align:center;color:#2a1e0e}
+.dh-focus{display:grid;gap:6px}
+.dh-focus b{font-size:15px;font-weight:600}
+.dh-focus p{font-size:12px;color:var(--h-muted);margin:0}
+
 .dh-sum{display:flex;align-items:center;gap:16px}
 .dh-ring{--p:0;width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--h-card) 76%,transparent 78%),conic-gradient(var(--h-gold) calc(var(--p)*1%),var(--h-line) 0);font-size:13px}
 .dh-meter{display:grid;grid-template-columns:1fr auto;font-size:11px;gap:3px}.dh-meter i{grid-column:1/-1;height:4px;border-radius:4px;background:var(--h-line);overflow:hidden}.dh-meter u{display:block;height:100%;background:linear-gradient(90deg,#b8893a,#ecd193);transition:width .6s}
@@ -97,3 +106,18 @@ html.dark .dh-c{background:rgba(255,255,255,.07)}
 html.dh-on .fixed.bottom-16.right-4{display:none!important}
 .dh-avatar{right:22px}.side-left .dh-avatar{right:auto;left:22px}
 .dh-bubble,.side-left .dh-bubble{top:auto;bottom:46px;left:50%;right:auto;border-radius:14px;translate:-50% 0}
+.dh-mood{display:grid;place-items:center}
+@media(max-width:480px){.dh-stage{min-height:240px}.dh-avatar{height:200px;max-width:140px}}
+.dh-avatar{will-change:transform}
+.dh-tick,.dh-life-btn,.dh-link,.dh-mood{min-height:34px}
+.dh-tick{width:26px;height:26px}
+.dh-quick .dh-q{min-height:52px}
+
+
+.dh-life-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dh-life-item{display:grid;gap:6px;padding:10px;border-radius:14px;background:rgba(0,0,0,.03);border:1px solid var(--h-line)}
+html.dark .dh-life-item{background:rgba(255,255,255,.03)}
+.dh-life-btn{min-height:30px;padding:4px 10px;border-radius:10px;border:1px solid var(--h-line);background:transparent;font-size:11px;font-weight:600}
+.dh-mood-row{display:flex;gap:8px;justify-content:center}
+.dh-mood{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--h-gold);background:transparent;font-size:14px;font-weight:700}
+@media(max-width:480px){.dh-stage{min-height:260px}.dh-avatar{height:220px;max-width:150px}.dh-welcome h1{font-size:26px}.dh-clock{font-size:38px}.dh-quick{grid-template-columns:repeat(2,1fr)}.dh-pair{grid-template-columns:1fr}}

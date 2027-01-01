@@ -169,19 +169,35 @@
       ['✦', 'Assistant', function () { var b = document.querySelector('[aria-label="Open Assistant"]'); if (b) b.click(); else note('Use the ⌘ button at the top.'); }]
     ].map(function (q) { return btn('dh-q', [$('i', {}, q[0]), $('span', {}, q[1])], q[2]); }));
 
-    var ring = $('div', { class: 'dh-ring', style: '--p:' + pct }, $('b', {}, pct + '%'));
+
     var steps = +f.log.steps || 0, water = +f.log.waterMl || 0, sleep = +f.log.sleepHours || 0;
 
     return [
       stage(f), quick,
-      card('dh-priorities', 'Today’s priorities', link('Planner', 'planner2027'), prios.concat(tasks, cheer)),
-      card('dh-summary', 'Your day', null, [$('div', { class: 'dh-sum' }, [ring, $('div', {}, [$('p', {}, f.done + ' of ' + f.tasks.length + ' tasks done'), $('p', {}, f.kept + ' of ' + f.habits + ' habits kept')])])]),
+      card('dh-priorities', 'Today’s priorities', link('Tasks', 'tasks'), prios.concat(tasks, cheer)),
+      card('dh-summary', 'Personal focus', link('Notes', 'notes'), [
+        $('div', { class: 'dh-focus' }, [
+          $('b', {}, (f.name ? f.name + '’s ' : '') + 'today'),
+          $('p', {}, 'A clearer day starts with one honest next step.'),
+          $('div', { class: 'dh-ticks' }, [1, 2, 3, 4, 5].map(function (i) {
+            return btn('dh-tick ' + (i <= (f.done + f.kept) ? 'done' : ''), '', function () { add(); });
+          }))
+        ])
+      ]),
       $('div', { class: 'dh-pair' }, [
         card('dh-money', 'Finance', link('Open', 'finance'), [$('strong', {}, money(f.spent)), $('p', {}, 'spent today'), $('p', {}, money(f.income) + ' in today'), $('p', {}, money(f.monthSpent) + ' spent this month')]),
         card('dh-fit', 'Activity', link('Open', 'lifestyle'), [
           bar_('Steps', steps, f.log.stepsGoal || 8000, steps.toLocaleString('en-IN')),
           bar_('Water', water, (f.log.waterGoalGlasses || 16) * 250, water + ' ml'),
           bar_('Sleep', sleep, 8, sleep ? sleep + ' h' : 'Not logged')])
+      ]),
+      card('dh-life', 'Lifestyle', link('Lifestyle', 'lifestyle'), [
+        $('div', { class: 'dh-life-grid' }, [
+          $('div', { class: 'dh-life-item' }, [bar_('Water', water, (f.log.waterGoalGlasses || 16) * 250, water + ' ml'), btn('dh-life-btn', '+ glass', function () { addWater(); })]),
+          $('div', { class: 'dh-life-item' }, [bar_('Mood', f.log.mood || 4, 5, (f.log.mood || 4) + '/5'), btn('dh-life-btn', 'Set', function () { setMood(); })]),
+          $('div', { class: 'dh-life-item' }, [$('p', {}, f.kept + ' of ' + f.habits + ' habits'), btn('dh-life-btn', 'Habits', function () { go('lifestyle'); })]),
+          $('div', { class: 'dh-life-item' }, [$('p', {}, f.log.reflection ? f.log.reflection.slice(0,60) : 'Journal a thought'), btn('dh-life-btn', 'Journal', function () { go('notes'); })])
+        ])
       ]),
       card('dh-reminders', 'Reminders', link('Calendar', 'calendar'), f.reminders.length ? f.reminders.map(function (r) {
         var d = new Date(r.date + 'T00:00');
@@ -191,6 +207,23 @@
     ];
   }
 
+
+  function addWater() {
+    update(function (s) {
+      var today = iso(new Date()), logs = Object.assign({}, s.dailyLogs), log = Object.assign(blankLog(today), logs[today]);
+      log.waterGlasses = (log.waterGlasses || 0) + 1; log.waterMl = (log.waterMl || 0) + 250;
+      logs[today] = log; return Object.assign({}, s, { dailyLogs: logs });
+    });
+    setTimeout(function () { tick(); act('happy', 1800, 'Hydrated!'); }, 120);
+  }
+  function setMood() {
+    open('Mood', [ $('div', { class: 'dh-mood-row' }, [1,2,3,4,5].map(function (m) {
+      return btn('dh-mood', String(m), function () {
+        update(function (s) { var today=iso(new Date()), logs=Object.assign({},s.dailyLogs), log=Object.assign(blankLog(today),logs[today]); log.mood=m; logs[today]=log; return Object.assign({},s,{dailyLogs:logs}); });
+        close(); setTimeout(function(){tick();},120);
+      });
+    })) ]);
+  }
   /* ---------- changes ---------- */
   var blankLog = function (date) { return { date: date, priorities: ['', '', ''], mood: 4, energy: 4, waterGlasses: 0, waterGoalGlasses: 16, waterMl: 0, steps: 0, stepsGoal: 8000, calories: 0, caloriesGoal: 400, caloriesBurned: 0, sleepHours: 0, focusMinutes: 0, proteinGrams: 0, fibreGrams: 0, studyHours: 0, gratitude: '', reflection: '', tomorrowNote: '' }; };
   function setPriority(date, i, value) {
