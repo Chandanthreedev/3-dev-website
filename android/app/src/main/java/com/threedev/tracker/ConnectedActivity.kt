@@ -15,8 +15,7 @@ import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.concurrent.thread
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
 /**
@@ -159,7 +158,8 @@ class ConnectedActivity : Activity() {
             { startActivity(Intent(this, HealthActivity::class.java)) },
             {
                 if (androidx.health.connect.client.HealthConnectClient.getSdkStatus(this) == androidx.health.connect.client.HealthConnectClient.SDK_AVAILABLE) {
-                    CoroutineScope(Dispatchers.Main).launch { androidx.health.connect.client.HealthConnectClient.getOrCreate(this@ConnectedActivity).permissionController.revokeAllPermissions() }
+                    val client = androidx.health.connect.client.HealthConnectClient.getOrCreate(this)
+                    MainScope().launch { runCatching { client.permissionController.revokeAllPermissions() } }
                 }
                 prefs.edit().putString("health_last_sync", null).putString("health_last_error", null).apply()
                 rebuild()
@@ -176,7 +176,7 @@ class ConnectedActivity : Activity() {
             prefs.getString("drive_last_sync", null), prefs.getString("drive_last_error", null),
             prefs.getBoolean("drive_auto_sync", false),
             { googleAuth("drive.appdata") { driveBackup(it) } },
-            { prefs.edit().remove("drive_token").putString("drive_last_error", null).apply(); rebuild() },
+            { prefs.edit().remove("tok_drive").putString("drive_last_error", null).apply(); rebuild() },
             { googleAuth("drive.appdata") { driveBackup(it) } },
             { v -> prefs.edit().putBoolean("drive_auto_sync", v).apply() }
         )
@@ -209,7 +209,7 @@ class ConnectedActivity : Activity() {
             prefs.getString("calendar_last_sync", null), prefs.getString("calendar_last_error", null),
             prefs.getBoolean("calendar_auto_sync", false),
             { googleAuth("calendar.readonly") { importCalendar(it) } },
-            { prefs.edit().remove("calendar_token").putString("calendar_last_error", null).apply(); rebuild() },
+            { prefs.edit().remove("tok_calendar").putString("calendar_last_error", null).apply(); rebuild() },
             { googleAuth("calendar.readonly") { importCalendar(it) } },
             { v -> prefs.edit().putBoolean("calendar_auto_sync", v).apply() }
         )
@@ -222,7 +222,7 @@ class ConnectedActivity : Activity() {
             prefs.getString("tasks_last_sync", null), prefs.getString("tasks_last_error", null),
             prefs.getBoolean("tasks_auto_sync", false),
             { googleAuth("tasks.readonly") { importTasks(it) } },
-            { prefs.edit().remove("tasks_token").putString("tasks_last_error", null).apply(); rebuild() },
+            { prefs.edit().remove("tok_tasks").putString("tasks_last_error", null).apply(); rebuild() },
             { googleAuth("tasks.readonly") { importTasks(it) } },
             { v -> prefs.edit().putBoolean("tasks_auto_sync", v).apply() }
         )
@@ -262,7 +262,7 @@ class ConnectedActivity : Activity() {
         rebuild()
     }
 
-    private fun rebuild() {
+    private fun rebuild() = runOnUiThread {
         val prefs = getSharedPreferences("connected", MODE_PRIVATE)
         val connected = listOf("drive", "calendar", "tasks").count { token(it) != null }
         val health = androidx.health.connect.client.HealthConnectClient.getSdkStatus(this) == androidx.health.connect.client.HealthConnectClient.SDK_AVAILABLE
@@ -280,6 +280,7 @@ class ConnectedActivity : Activity() {
     }
 
     private fun googleAuth(scope: String, action: (String) -> Unit) {
+        getSharedPreferences("connected", MODE_PRIVATE).edit().putString("pending_scope", scope).apply()
         val request = AuthorizationRequest.builder()
             .setRequestedScopes(listOf(Scope("https://www.googleapis.com/auth/$scope")))
             .build()
@@ -293,7 +294,7 @@ class ConnectedActivity : Activity() {
 
     private fun saveToken(scope: String, token: String) {
         getSharedPreferences("connected", MODE_PRIVATE)
-            .edit().putString("tok_$scope", token).putLong("tok_${scope}_at", System.currentTimeMillis()).apply()
+            .edit().putString("tok_${scope.substringBefore('.')}", token).putLong("tok_${scope.substringBefore('.')}_at", System.currentTimeMillis()).apply()
     }
 
     private fun call(url: String, token: String, body: ByteArray? = null, type: String? = null): String {

@@ -1,0 +1,15 @@
+const assert=require('assert');global.window={};require('../website/plus/baskets.js');
+const {totals,data}=window.__baskets;
+let s={transactions:[]};const m=data(s);s.money=m;
+const inc=n=>s.transactions.push({type:'income',amount:n,date:m.start});
+const mv=(from,to,amount)=>m.moves.push({from,to,amount});
+inc(40000);
+[['b-Household',12000],['b-Personal',5000],['b-Events',3000],['b-Investments',5000],['b-Savings',10000]].forEach(([b,n])=>mv('',b,n));
+assert.equal(totals(s).bal[''],500000);
+mv('b-Personal','b-Investments',2000);
+s.transactions.push({type:'expense',amount:500,basketId:'b-Household',date:m.start});
+m.gold.push({total:6000,basketId:'b-Investments'});
+const t=totals(JSON.parse(JSON.stringify(s)));
+assert.equal(t.bal['b-Household'],1150000);assert.equal(t.bal['b-Personal'],300000);assert.equal(t.bal['b-Investments'],100000);
+assert.equal(Object.values(t.bal).reduce((a,b)=>a+b),(40000-500-6000)*100);
+console.log('basket maths ok');

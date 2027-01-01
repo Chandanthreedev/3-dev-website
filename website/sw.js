@@ -76,19 +76,19 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
    * requests for URLs in the manifest.
    * See https://goo.gl/S9QRab
    */
-  workbox.precacheAndRoute([{
+  workbox.precacheAndRoute([{"url": "plus/baskets.js", "revision": "8633d27de541c64cf20906b54f251644"}, {"url": "plus/baskets.css", "revision": "cdc5e3e04cbb289974e23647f5384208"}, {
     "url": "plus/plus.js",
     "revision": "066c0de6d3f7134f5a61d6ea90ab0866"
   }, {
     "url": "plus/plus.css",
-    "revision": "2f6a1cc32bba1cdd481c31e82ea9844d"
-  }, {
+    "revision": "8bbbb9118c0e10859108fb80b97c3d7a"
+  }, {"url": "plus/toon.js", "revision": "008e3f01ed47ae39116b55b60627842b"}, {"url": "plus/toon.css", "revision": "4d33164d788b50f2515c2d0336085184"}, {"url": "toon/cafe-blink.webp", "revision": "512549ce5ef7a1e1b1432938fba139ec"}, {"url": "toon/cafe-body.webp", "revision": "704b4847545285c4a046ba4f3f2db72b"}, {"url": "toon/cafe-bust.webp", "revision": "56b1ee23d3a0603b0f02fb44e144e2fe"}, {"url": "toon/cafe-hand.webp", "revision": "605707b4aa597f210e3a50a8f8db8806"}, {"url": "toon/cafe-scene.webp", "revision": "86c179fb94662153fa21a6fd58d109b7"}, {"url": "toon/cafe.webp", "revision": "bbb3bda3af5f45dc097e6246d1a194e6"}, {"url": "toon/casual-blink.webp", "revision": "967cb24b87c5ea0d5f0956d4ffa7a945"}, {"url": "toon/casual-body.webp", "revision": "96abb5815dc1e6d7c1ac7b84a1f01c1e"}, {"url": "toon/casual-bust.webp", "revision": "4c4aeb21d30ab87e90295dfb370a8bba"}, {"url": "toon/casual-hand.webp", "revision": "24866bc8e262ec017c96fbfac70b2273"}, {"url": "toon/casual-scene.webp", "revision": "5fc43e7032a16102ea8bafb11fa23bfd"}, {"url": "toon/casual.webp", "revision": "10f28ac37fc3f79f226640315b0754a6"}, {"url": "toon/evening-blink.webp", "revision": "360c74ac7d20dfd7802f2501d112cb38"}, {"url": "toon/evening-body.webp", "revision": "d7d8b857b933fb407c6b035a908e029d"}, {"url": "toon/evening-bust.webp", "revision": "c4deeb25cd491c44f530f0938b98b5dc"}, {"url": "toon/evening-hand.webp", "revision": "4967435921c92986101ccbc9617808de"}, {"url": "toon/evening-scene.webp", "revision": "a3a0946d5db57e02e3bee53670f195a1"}, {"url": "toon/evening.webp", "revision": "fa68a03f2c01566e9c0b57ccc3356939"}, {"url": "toon/festive-blink.webp", "revision": "dee08d3c5b5a0f6a6bd978034d332f23"}, {"url": "toon/festive-body.webp", "revision": "8f435d49818270f488eaa9463673a9cf"}, {"url": "toon/festive-bust.webp", "revision": "5ae92ebf3ad623877cf6bf67b1b17669"}, {"url": "toon/festive-hand.webp", "revision": "299fb90567f5a522e08002b03e41b590"}, {"url": "toon/festive-scene.webp", "revision": "76a1a9e4d3f20d5c4bc25c82b15f4e22"}, {"url": "toon/festive.webp", "revision": "9d3090f3b882153d2ac35bc266befe16"}, {"url": "toon/royal-blink.webp", "revision": "b0493981d561c26519927ceece30e3af"}, {"url": "toon/royal-bust.webp", "revision": "4221a839511b6504b0c6aeda898ed951"}, {"url": "toon/royal-scene.webp", "revision": "2f67dbdaa701c7685af84fc0ee9b8651"}, {"url": "toon/royal.webp", "revision": "1d456c10e389723c9c73bd9af51edcf6"}, {"url": "toon/smart-body.webp", "revision": "27a4834773a5ef0fe3d28dce008c018f"}, {"url": "toon/smart-bust.webp", "revision": "63f917d751eae36f707e7b72fa2d68b1"}, {"url": "toon/smart-hand.webp", "revision": "78f745966b08dfffde5752806c511337"}, {"url": "toon/smart-scene.webp", "revision": "c8510f3bf000625f2c0d2e03eb70657d"}, {"url": "toon/smart.webp", "revision": "3a4b212f66b4d10358e0c9d5151844e0"}, {"url": "toon/traditional-blink.webp", "revision": "8b17b2367250c55af5f8bc4212ecd20b"}, {"url": "toon/traditional-body.webp", "revision": "8da10a233c5eb352635a3f563823c3ae"}, {"url": "toon/traditional-bust.webp", "revision": "4fb49bc31b1548b66fe736c177a57923"}, {"url": "toon/traditional-hand.webp", "revision": "c3a0eef6a6c96d67c63c7120844af917"}, {"url": "toon/traditional-scene.webp", "revision": "b394dcc1528a90da6f16cd2bc9c2d250"}, {"url": "toon/traditional.webp", "revision": "6b5b9f159d30bd33352b6fa6a67c9d02"}, {
     "url": "plus/qrcode.js",
     "revision": "fbb6b69bce6abf116d6eb147ad5484a5"
   }, {
     "url": "plus/quotes.js",
     "revision": "e380787eec78c77ed504c09d448bbf50"
-  }, {"url": "plus/assist.js", "revision": "6b974f9b0ee75e344ae6cbeb6df45e7b"}, {
+  }, {"url": "plus/home.js", "revision": "355c1713003ac9750f3475713fc60c18"}, {"url": "plus/home.css", "revision": "ab52388839e6e92ae14a327c1be3dd99"}, {"url": "plus/avatar.js", "revision": "5dd68c3be46e80654134f9da811eac3e"}, {"url": "plus/assist.js", "revision": "6b974f9b0ee75e344ae6cbeb6df45e7b"}, {
     "url": "plus/notes.js",
     "revision": "e53dced0ddfe0863cdbbe65d228568af"
   }, {
@@ -198,7 +198,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "c60f6fa2e7bf49b2bf734b83e22eae77"
   }, {
     "url": "index.html",
-    "revision": "9bf5eca3e27cad9778dc1ff47ac45f52"
+    "revision": "e28e0e720c10326ef72b41d3830ab1d5"
   }, {
     "url": "icon.svg",
     "revision": "2f0812799a2f7b48b7268b6b25f39807"
@@ -231,7 +231,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": null
   }, {
     "url": "assets/index-u2.js",
-    "revision": null
+    "revision": "353410f96fc94ae6dc486e493687316e"
   }, {
     "url": "assets/index-BfDtZRGD.css",
     "revision": null

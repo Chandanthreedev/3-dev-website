@@ -1,0 +1,23 @@
+.mb,.mb-dlg{--bg:#f5f3ee;--card:#fff;--ink:#1d1a14;--gold:#8a6a1c}
+.dark .mb,.dark .mb-dlg{--bg:#0e0c0a;--card:#1b1813;--ink:#f3ead6;--gold:#d9b45b}
+.mb{position:fixed;inset:0;z-index:900;overflow:auto;background:var(--bg);color:var(--ink);padding:calc(12px + env(safe-area-inset-top)) 16px 60px;font-family:'Plus Jakarta Sans',sans-serif}
+.mb[hidden],.mb-fab[hidden]{display:none}
+.mb header,.mb-body{max-width:860px;margin:auto}.mb header{display:flex;justify-content:space-between;align-items:center}
+.mb h2,.mb h3,.mb-dlg h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin:18px 0 8px}
+.mb button,.mb input,.mb-dlg button,.mb-dlg input,.mb-dlg select{font:inherit;color:var(--ink);background:var(--card);border:1px solid #9a7b2f55;border-radius:10px;padding:8px 12px}
+.mb .mb-main,.mb-dlg .mb-main,.mb-fab{background:#d9b45b;color:#14100a;font-weight:700}
+.mb-hero{text-align:center;padding:24px 12px;border-radius:24px;background:radial-gradient(circle at 50% 0,#d9b45b40,var(--card) 70%)}
+.mb-hero strong{display:block;font-size:2.8rem;color:var(--gold);margin:6px 0 14px}
+.mb-hero .mb-row{justify-content:center}
+.mb-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin:12px 0}
+.mb .mb-card,.mb-stat{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border-radius:16px;padding:14px;border-top-width:3px;transition:transform .15s}
+.mb .mb-card:hover{transform:translateY(-2px)}.mb b{font-size:1.15rem}
+.mb progress{width:100%;accent-color:#d9b45b}
+.mb ul{list-style:none;padding:0}.mb li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #9a7b2f33}.mb li span{flex:1 1 180px}
+.mb-bar{display:flex;gap:8px;align-items:center;margin:4px 0}.mb-bar i{height:10px;background:#d9b45b;border-radius:5px}
+.mb-warn{color:var(--gold)}
+.mb-fab{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:800;border:0;border-radius:99px;padding:13px 18px}
+.mb-dlg{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(420px,92vw)}.mb-dlg label{display:grid;gap:4px;margin:10px 0}
+.mb-bar.in i{background:#6f9a72}
+@media (prefers-reduced-motion:no-preference){.mb-body>*,.mb-dlg[open]{animation:mbin .25s ease-out}}@keyframes mbin{from{opacity:0;transform:translateY(6px)}}

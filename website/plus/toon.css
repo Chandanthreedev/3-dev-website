@@ -1,0 +1,47 @@
+.tn{position:relative;display:block;width:100%;height:100%;transform-origin:50% 100%}
+.tn img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;user-select:none}
+.tn-hand{transform-origin:83.7% 32.7%}
+.tn-blink{opacity:0;animation:tn-blink 5.2s steps(1,end) infinite}
+.tn[data-look=casual] .tn-blink{animation-delay:-1.3s}
+@keyframes tn-blink{0%,95%{opacity:0}96%,98.5%{opacity:1}99%,100%{opacity:0}}
+@keyframes tn-wave{0%,100%{transform:rotate(0)}15%,45%,75%{transform:rotate(-13deg)}30%,60%,90%{transform:rotate(11deg)}}
+.dh-avatar.is-wave .tn-hand{animation:tn-wave 2.2s ease-in-out}
+.dh-avatar.is-cheer .tn-hand{animation:tn-wave 1.2s ease-in-out infinite}
+/* light and depth */
+.dh-avatar .tn{filter:drop-shadow(0 14px 12px rgba(0,0,0,.42)) drop-shadow(0 0 14px rgba(255,214,140,.22));transform:perspective(700px) rotateY(var(--tilt,0deg));transition:transform .35s ease-out}
+.dh-figure{position:relative}
+.dh-figure.has-toon::before{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:13px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:tn-shadow 4s ease-in-out infinite}
+@keyframes tn-shadow{50%{transform:scaleX(.93);opacity:.8}}
+.dh-avatar.is-idle .tn.av-custom{animation:tn-float 4s ease-in-out infinite}
+.dh-avatar.is-walk .tn.av-custom{animation:tn-arrive 1.1s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes tn-float{50%{translate:0 -4px;scale:1 1.008}}
+@keyframes tn-arrive{from{opacity:0;translate:0 26px;scale:.94}}
+.dh-avatar.is-walk .dh-figure.has-toon{animation:none}
+/* the scene from the same illustration, softened, behind the character */
+.dh-scene{position:absolute;inset:-12px;background:center 30%/cover no-repeat;animation:tn-scene 1s ease both}
+@keyframes tn-scene{from{opacity:0;transform:scale(1.06)}}
+.dh-stage.has-scene::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none}
+.dh-veil-scene{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,240,.92),rgba(255,250,240,.72) 48%,rgba(255,250,240,.12))}
+.side-left .dh-veil-scene{transform:scaleX(-1)}
+html.dark .dh-veil-scene{background:linear-gradient(90deg,rgba(12,10,8,.9),rgba(12,10,8,.68) 48%,rgba(12,10,8,.12))}
+.has-scene .dh-orb,.has-scene .dh-c{display:none}
+@media(min-width:700px){.dh-stage.has-scene{min-height:360px}.dh-stage.has-scene .dh-avatar{height:346px;max-width:200px}.dh-stage.has-scene.size-small .dh-avatar{height:270px}}
+.dh-avatar .dh-bubble{z-index:3}
+/* small portraits */
+.tn-bust{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;background:radial-gradient(circle at 50% 30%,#f3ddac,#8a6a2c);border:2px solid rgba(218,184,112,.75);box-shadow:0 8px 18px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.tn-banner{display:flex;align-items:center;gap:14px;max-width:760px;width:calc(100% - 28px);margin:12px auto 0;padding:12px 14px;border-radius:22px;border:1px solid rgba(190,150,80,.35);background:linear-gradient(135deg,rgba(218,184,112,.2),rgba(218,184,112,.04));animation:tn-rise .45s ease both}
+.tn-banner strong{display:block;font-size:15px;overflow-wrap:anywhere}.tn-banner p{font-size:12px;opacity:.75;margin:2px 0 0}
+@keyframes tn-rise{from{opacity:0;transform:translateY(10px)}}
+.tn-lock{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));translate:-50% 0;z-index:400;width:84px;height:84px;pointer-events:none;animation:tn-rise .6s ease both}
+@media(max-height:700px){.tn-lock{display:none}}
+.dh-cheer{display:flex;align-items:center;gap:12px}
+.dh-cheer .tn-bust{width:52px;height:52px}
+.dh-looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.dh-sheet .dh-looks button{display:grid;justify-items:center;gap:4px;padding:8px 4px;font-size:11px}
+.dh-looks .tn-bust{width:50px;height:50px}
+.mb-hero .tn-bust{width:76px;height:76px;margin:0 auto 8px;display:block}
+.tn-splash{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0e0c0a;color:#e2c078;font:600 13px/1 system-ui,sans-serif;letter-spacing:.35em}
+.tn-splash img{width:128px;height:128px;border-radius:50%;border:2px solid #b8893a;background:radial-gradient(circle at 50% 30%,#f3ddac,#8a6a2c);animation:tn-pulse 1.8s ease-in-out infinite}
+@keyframes tn-pulse{50%{transform:translateY(-6px);box-shadow:0 18px 30px -14px rgba(226,192,120,.6)}}
+.dh-still .tn,.dh-still .tn *,.dh-still .dh-figure::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.tn,.tn *,.dh-figure::before,.tn-banner,.tn-lock,.tn-splash img,.dh-scene{animation:none!important;transition:none!important}}
