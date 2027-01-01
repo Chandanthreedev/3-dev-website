@@ -84,6 +84,34 @@
   }
 
   /* ---------- data ---------- */
+  function pushWidgetSummary() {
+    try {
+      if (!window.D3Native || !window.D3Native.summary) return;
+      var s = S(), today = iso(new Date()), log = (s.dailyLogs || {})[today] || {};
+      var tx = s.transactions || [];
+      var sum = function (type, pre) { return tx.filter(function (x) { return x.type === type && String(x.date).indexOf(pre) === 0; }).reduce(function (a, x) { return a + (+x.amount || 0); }, 0); };
+      var tasks = (s.tasks || []).filter(function (t) { return t.date === today; });
+      var habits = s.habits || [];
+      var kept = habits.filter(function (h) { return h.doneByDate && h.doneByDate[today]; }).length;
+      var noteList = (s.notes || []).slice(0, 3).map(function (n) { return String(n.title || n.body || '').replace(/\s+/g, ' ').trim(); });
+      var noteText = noteList.length ? noteList[0] : '';
+      window.D3Native.summary(JSON.stringify({
+        date: today,
+        income: sum('income', today),
+        expense: sum('expense', today),
+        tasks: tasks.length,
+        done: tasks.filter(function (t) { return t.done; }).length,
+        taskList: tasks.map(function (t) { return (t.done ? '✓ ' : '○ ') + t.title; }).join('\n'),
+        habits: habits.length,
+        habitsKept: kept,
+        mood: log.mood || 4,
+        waterMl: log.waterMl || 0,
+        waterGoal: (log.waterGoalGlasses || 16) * 250,
+        notes: noteText,
+        events: (s.reminders || []).filter(function (r) { return !r.done; }).slice(0, 3).map(function (r) { return r.title; }).join('\n')
+      }));
+    } catch (e) {}
+  }
   function facts() {
     var s = S(), today = iso(new Date()), log = (s.dailyLogs || {})[today] || {};
     var tx = s.transactions || [], month = today.slice(0, 7);
@@ -320,6 +348,7 @@
       if (keep && nodes[0].querySelector('.dh-avatar')) nodes[0].querySelector('.dh-avatar').replaceWith(keep);
       root.replaceChildren.apply(root, nodes);
       var f = facts();
+      pushWidgetSummary();
       if (!greeted) { greeted = true; setTimeout(hello, 200); }
       else if (lastDone != null && f.done > lastDone) {
         if (f.tasks.length && f.done === f.tasks.length) act('cheer', 3600, 'All done for today. Brilliant!'); else act('cheer', 2400, 'One down!');

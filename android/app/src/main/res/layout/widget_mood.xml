@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="12dp" android:background="@drawable/glass">
+  <TextView android:id="@+id/mood" android:layout_width="44dp" android:layout_height="44dp"
+      android:gravity="center" android:text="🙂" android:textSize="26sp" android:textColor="#F7F2EA"/>
+  <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+      android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Mood Mini" android:textSize="10sp" android:textColor="#D4AF63" android:maxLines="1"/>
+    <TextView android:id="@+id/label" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="How are you?" android:textSize="14sp" android:textColor="#F7F2EA" android:maxLines="1"/>
+    <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Tap to check in" android:textSize="11sp" android:textColor="#B6A895" android:maxLines="1"/>
+  </LinearLayout>
+  <TextView android:id="@+id/open" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:text="Open" android:textSize="11sp" android:textColor="#D4AF63" android:padding="6dp"/>
+</LinearLayout>

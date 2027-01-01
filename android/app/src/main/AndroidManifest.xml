@@ -54,6 +54,13 @@
     </receiver>
     <receiver android:name=".DashboardWidget" android:exported="true" android:label="3 DEV Finance Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/dash_info"/></receiver>
     <receiver android:name=".FullWidget" android:exported="true" android:label="3 DEV Daily Focus Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/full_info"/></receiver>
+
+    <receiver android:name=".FocusWidget" android:exported="true" android:label="3 DEV Daily Focus Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/focus_info"/></receiver>
+    <receiver android:name=".FinanceWidget" android:exported="true" android:label="3 DEV Finance Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/finance_info"/></receiver>
+    <receiver android:name=".HabitWidget" android:exported="true" android:label="3 DEV Habit Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/habit_info"/></receiver>
+    <receiver android:name=".MoodWidget" android:exported="true" android:label="3 DEV Mood Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/mood_info"/></receiver>
+    <receiver android:name=".WaterWidget" android:exported="true" android:label="3 DEV Water Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/water_info"/></receiver>
+    <receiver android:name=".NotesWidget" android:exported="true" android:label="3 DEV Quick Notes Mini"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/notes_info"/></receiver>
     <receiver android:name=".ReminderReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter></receiver>
     <receiver android:name=".ConnectivityReceiver" android:exported="true">
       <intent-filter>

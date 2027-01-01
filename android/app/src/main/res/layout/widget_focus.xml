@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="12dp" android:background="@drawable/glass">
+  <ImageView android:layout_width="40dp" android:layout_height="40dp"
+      android:src="@drawable/toon_bust" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+      android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Daily Focus" android:textSize="10sp" android:textColor="#D4AF63" android:maxLines="1"/>
+    <TextView android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="0 / 0 tasks" android:textSize="15sp" android:textColor="#F7F2EA" android:maxLines="1"/>
+    <TextView android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Open app to load" android:textSize="11sp" android:textColor="#B6A895" android:maxLines="1" android:ellipsize="end"/>
+  </LinearLayout>
+  <TextView android:id="@+id/open" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:text="Open" android:textSize="11sp" android:textColor="#D4AF63" android:padding="6dp"/>
+</LinearLayout>

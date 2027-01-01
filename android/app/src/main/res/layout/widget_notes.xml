@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="12dp" android:background="@drawable/glass">
+  <ImageView android:layout_width="40dp" android:layout_height="40dp"
+      android:src="@drawable/toon_bust" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+      android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Quick Notes" android:textSize="10sp" android:textColor="#D4AF63" android:maxLines="1"/>
+    <TextView android:id="@+id/last" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="No notes yet" android:textSize="13sp" android:textColor="#F7F2EA" android:maxLines="2" android:ellipsize="end"/>
+  </LinearLayout>
+  <TextView android:id="@+id/add" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:text="+ note" android:textSize="11sp" android:textColor="#0e0c0a" android:background="@drawable/chip"
+      android:padding="6dp" android:layout_marginEnd="6dp"/>
+  <TextView android:id="@+id/open" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:text="Open" android:textSize="11sp" android:textColor="#D4AF63" android:padding="6dp"/>
+</LinearLayout>
