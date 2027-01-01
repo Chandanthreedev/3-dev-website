@@ -21,3 +21,28 @@
 .mb-dlg{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(420px,92vw)}.mb-dlg label{display:grid;gap:4px;margin:10px 0}
 .mb-bar.in i{background:#6f9a72}
 @media (prefers-reduced-motion:no-preference){.mb-body>*,.mb-dlg[open]{animation:mbin .25s ease-out}}@keyframes mbin{from{opacity:0;transform:translateY(6px)}}
+
+
+/* Premium Finance entry point for the existing Money Baskets feature */
+.mb-entry{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;width:calc(100% - 24px);max-width:860px;margin:12px auto 16px;
+  padding:16px 18px;border:1px solid rgba(184,145,84,.34);border-radius:20px;
+  color:var(--ink);background:radial-gradient(circle at 92% 0,rgba(217,180,91,.22),transparent 42%),linear-gradient(135deg,var(--card),rgba(184,145,84,.08));
+  box-shadow:0 12px 30px -22px rgba(184,145,84,.65),inset 0 1px 0 rgba(255,255,255,.12);
+  animation:mb-entry-in .32s ease-out both;
+}
+.mb-entry[hidden]{display:none!important}
+.mb-entry-copy{display:grid;gap:4px;min-width:0}
+.mb-entry-kicker{font-size:9px;letter-spacing:.16em;font-weight:800;color:var(--gold)}
+.mb-entry strong{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.05}
+.mb-entry p{margin:0;color:color-mix(in srgb,var(--ink) 68%,transparent);font-size:11px;line-height:1.45}
+.mb-entry .mb-entry-open{flex:0 0 auto;min-height:42px;padding:10px 14px;border:0;border-radius:13px;background:linear-gradient(135deg,#f0d48c,#c49a4b);color:#21180b;font-size:12px;font-weight:800;box-shadow:0 6px 16px rgba(184,145,84,.2)}
+.mb-entry .mb-entry-open:active{transform:scale(.97)}
+@keyframes mb-entry-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+@media(max-width:480px){
+ .mb-entry{align-items:flex-start;flex-direction:column;gap:11px;margin:8px auto 12px;padding:14px}
+ .mb-entry .mb-entry-open{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.mb-entry{animation:none}.mb-entry .mb-entry-open{transition:none}}
+.mb button:focus-visible,.mb-entry button:focus-visible,.mb-dlg button:focus-visible,.mb-dlg input:focus-visible,.mb-dlg select:focus-visible{outline:3px solid #d9b45b;outline-offset:2px}

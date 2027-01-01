@@ -307,19 +307,47 @@
     }
     root.querySelector('.mb-body').replaceChildren.apply(root.querySelector('.mb-body'), body.flat().filter(Boolean));
   }
-  var fab;
+  var fab, entry;
+  function openMoney() { root.hidden = false; view = ''; draw(); window.scrollTo(0, 0); }
+  function mountFinanceEntry() {
+    if (!onTab || !document.body) {
+      if (entry) entry.hidden = true;
+      return false;
+    }
+    var main = document.querySelector('main');
+    if (!main) return false;
+    if (!entry) {
+      entry = el('section', { class: 'mb-entry', 'aria-label': 'Money Baskets' },
+        el('div', { class: 'mb-entry-copy' },
+          el('span', { class: 'mb-entry-kicker' }, 'YOUR MONEY, ORGANISED'),
+          el('strong', {}, 'Money Baskets'),
+          el('p', {}, 'Allocate income, track spending and keep savings goals in view.')
+        ),
+        btn('Open baskets  →', openMoney, 'mb-entry-open')
+      );
+    }
+    if (!entry.isConnected || entry.parentNode !== main) main.insertBefore(entry, main.firstChild);
+    entry.hidden = false;
+    return true;
+  }
   var prevNav = window.__d3nav;
-  window.__d3nav = function (t, set) { if (prevNav) prevNav(t, set); onTab = t === 'finance'; };
+  window.__d3nav = function (t, set) {
+    if (prevNav) prevNav(t, set);
+    onTab = t === 'finance';
+    if (onTab) setTimeout(mountFinanceEntry, 0);
+    else if (entry) entry.hidden = true;
+  };
   setInterval(function () {
     if (!document.body) return;
     if (!root) {
-      fab = btn('Money baskets', function () { root.hidden = false; view = ''; draw(); }, 'mb-fab');
+      fab = btn('Money baskets', openMoney, 'mb-fab');
       root = el('div', { class: 'mb' }, el('header', {}, el('h2', {}, 'Money baskets'), btn('Close', function () { root.hidden = true; })), el('div', { class: 'mb-body' }));
       root.hidden = true; dlg = el('dialog', { class: 'mb-dlg' }); document.body.append(fab, root, dlg);
     }
     var ok = window.__dev3locked === false && S();
-    fab.hidden = !(ok && onTab);
-    if (!ok) { root.hidden = true; if (dlg.open) dlg.close(); }
+    var mounted = ok && mountFinanceEntry();
+    fab.hidden = !(ok && onTab && !mounted);
+    if (!ok) { root.hidden = true; if (dlg.open) dlg.close(); if (entry) entry.hidden = true; }
     else if (drawn !== S() && !dlg.open) draw();
   }, 500);
 })();

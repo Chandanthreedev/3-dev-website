@@ -1,0 +1,7 @@
+# V6 — Release readiness
+
+Changes: deduplicated five identical service-worker cache entries; added release asset, revision, HTML reference, PWA icon and XML checks; updated APK workflow to pin Node 22, run every JS test, build, lint and run Android unit tests, and retain diagnostic reports. No application identity, signing key, storage, compiled bundle or Kotlin changes.
+
+Executed locally: all four JS suites passed; 19 JS syntax checks passed; release check passed (107 unique cache entries, 27 HTML references, 26 XML files). Debug keystore readable in V5. Chromium navigation blocked by administrator even on a minimal data URL. Gradle and Android SDK unavailable; APK, lint, Android unit tests and real browser/device functionality remain unverified. GitHub workflow not run or pushed.
+
+Windows: keep V5 and export a backup from the installed app. Extract V6 into a separate folder. After approval, use a separate GitHub test branch and copy the extracted files into its checkout, including .github. Commit and push only that test branch. Open Actions > apk > Run workflow and select that branch (a push also triggers it). Download apk artifact only after a successful run. If lint fails, inspect android-diagnostics rather than disabling checks. Check signing compatibility with installed APK before upgrading; do not uninstall to bypass a signature mismatch. Verify backup/restore, finance, Locker and all nine widgets on device. Debug signing key is for testing, not production distribution.

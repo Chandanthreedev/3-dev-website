@@ -26,7 +26,7 @@
   var btn = function (cls, label, fn) { return $('button', { type: 'button', class: cls, click: fn }, label); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
-  var money = function (n) { return '₹' + Math.round(n || 0).toLocaleString('en-IN'); };
+  var money = function (n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
   var S = function () { return window.__dev3cur; };
   var update = function (fn) { if (window.__dev3set) { window.__dev3set(fn); setTimeout(tick, 60); } };
   var go = function (t) { if (setTab) { setTab(t); window.scrollTo(0, 0); } };
@@ -84,34 +84,6 @@
   }
 
   /* ---------- data ---------- */
-  function pushWidgetSummary() {
-    try {
-      if (!window.D3Native || !window.D3Native.summary) return;
-      var s = S(), today = iso(new Date()), log = (s.dailyLogs || {})[today] || {};
-      var tx = s.transactions || [];
-      var sum = function (type, pre) { return tx.filter(function (x) { return x.type === type && String(x.date).indexOf(pre) === 0; }).reduce(function (a, x) { return a + (+x.amount || 0); }, 0); };
-      var tasks = (s.tasks || []).filter(function (t) { return t.date === today; });
-      var habits = s.habits || [];
-      var kept = habits.filter(function (h) { return h.doneByDate && h.doneByDate[today]; }).length;
-      var noteList = (s.notes || []).slice(0, 3).map(function (n) { return String(n.title || n.body || '').replace(/\s+/g, ' ').trim(); });
-      var noteText = noteList.length ? noteList[0] : '';
-      window.D3Native.summary(JSON.stringify({
-        date: today,
-        income: sum('income', today),
-        expense: sum('expense', today),
-        tasks: tasks.length,
-        done: tasks.filter(function (t) { return t.done; }).length,
-        taskList: tasks.map(function (t) { return (t.done ? '✓ ' : '○ ') + t.title; }).join('\n'),
-        habits: habits.length,
-        habitsKept: kept,
-        mood: log.mood || 4,
-        waterMl: log.waterMl || 0,
-        waterGoal: (log.waterGoalGlasses || 16) * 250,
-        notes: noteText,
-        events: (s.reminders || []).filter(function (r) { return !r.done; }).slice(0, 3).map(function (r) { return r.title; }).join('\n')
-      }));
-    } catch (e) {}
-  }
   function facts() {
     var s = S(), today = iso(new Date()), log = (s.dailyLogs || {})[today] || {};
     var tx = s.transactions || [], month = today.slice(0, 7);
@@ -202,27 +174,19 @@
 
     return [
       stage(f), quick,
+      card('dh-summary', 'Daily progress', link('Tasks', 'tasks'), [bar_('Tasks and habits', done, total, total ? done + ' / ' + total : 'Nothing planned'), $('p', {class:'dh-empty'}, total ? pct + '% complete today' : 'Add a task or habit to begin.')]),
       card('dh-priorities', 'Today’s priorities', link('Tasks', 'tasks'), prios.concat(tasks, cheer)),
-      card('dh-summary', 'Personal focus', link('Notes', 'notes'), [
-        $('div', { class: 'dh-focus' }, [
-          $('b', {}, (f.name ? f.name + '’s ' : '') + 'today'),
-          $('p', {}, 'A clearer day starts with one honest next step.'),
-          $('div', { class: 'dh-ticks' }, [1, 2, 3, 4, 5].map(function (i) {
-            return btn('dh-tick ' + (i <= (f.done + f.kept) ? 'done' : ''), '', function () { add(); });
-          }))
-        ])
-      ]),
       $('div', { class: 'dh-pair' }, [
-        card('dh-money', 'Finance', link('Open', 'finance'), [$('strong', {}, money(f.spent)), $('p', {}, 'spent today'), $('p', {}, money(f.income) + ' in today'), $('p', {}, money(f.monthSpent) + ' spent this month')]),
+        card('dh-money', 'Finance', link('Open', 'finance'), [$('strong', {}, money(f.spent)), $('p', {}, 'spent today'), $('p', {}, money(f.income) + ' in today'), $('p', {}, money(f.monthSpent) + ' spent this month'), $('p', {}, money(f.monthIncome - f.monthSpent) + ' net this month')]),
         card('dh-fit', 'Activity', link('Open', 'lifestyle'), [
           bar_('Steps', steps, f.log.stepsGoal || 8000, steps.toLocaleString('en-IN')),
-          bar_('Water', water, (f.log.waterGoalGlasses || 16) * 250, water + ' ml'),
+          bar_('Focus', +f.log.focusMinutes || 0, 25, (+f.log.focusMinutes || 0) + ' min'),
           bar_('Sleep', sleep, 8, sleep ? sleep + ' h' : 'Not logged')])
       ]),
       card('dh-life', 'Lifestyle', link('Lifestyle', 'lifestyle'), [
         $('div', { class: 'dh-life-grid' }, [
           $('div', { class: 'dh-life-item' }, [bar_('Water', water, (f.log.waterGoalGlasses || 16) * 250, water + ' ml'), btn('dh-life-btn', '+ glass', function () { addWater(); })]),
-          $('div', { class: 'dh-life-item' }, [bar_('Mood', f.log.mood || 4, 5, (f.log.mood || 4) + '/5'), btn('dh-life-btn', 'Set', function () { setMood(); })]),
+          $('div', { class: 'dh-life-item' }, [bar_('Mood', f.log.mood || 0, 5, f.log.mood ? f.log.mood + '/5' : 'Not logged'), btn('dh-life-btn', 'Set', function () { setMood(); })]),
           $('div', { class: 'dh-life-item' }, [$('p', {}, f.kept + ' of ' + f.habits + ' habits'), btn('dh-life-btn', 'Habits', function () { go('lifestyle'); })]),
           $('div', { class: 'dh-life-item' }, [$('p', {}, f.log.reflection ? f.log.reflection.slice(0,60) : 'Journal a thought'), btn('dh-life-btn', 'Journal', function () { go('notes'); })])
         ])
@@ -281,7 +245,7 @@
       var v = text.value.trim(), now = new Date().toISOString(), id = function (p) { return p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
       if (kind === 'expense') {
         var n = Number(amount.value);
-        if (!(n > 0)) return note('Enter an amount above zero.');
+        if (!Number.isFinite(n) || !(n > 0)) return note('Enter an amount above zero.');
         var engine = window.__d3engine, r = engine && engine('expense ' + n + ' ' + (v || 'Expense'), S(), {});
         if (!r || !r.mutatedState) return note((r && r.reply) || 'Could not save. Add it from Finance.');
         window.__dev3set(r.mutatedState);
@@ -348,7 +312,6 @@
       if (keep && nodes[0].querySelector('.dh-avatar')) nodes[0].querySelector('.dh-avatar').replaceWith(keep);
       root.replaceChildren.apply(root, nodes);
       var f = facts();
-      pushWidgetSummary();
       if (!greeted) { greeted = true; setTimeout(hello, 200); }
       else if (lastDone != null && f.done > lastDone) {
         if (f.tasks.length && f.done === f.tasks.length) act('cheer', 3600, 'All done for today. Brilliant!'); else act('cheer', 2400, 'One down!');
@@ -366,7 +329,7 @@
       d.textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
   }
-  setInterval(tick, 1000);
+  setInterval(function () { if (!document.hidden && tab === 'home') tick(); }, 1000);
   document.addEventListener('visibilitychange', tick);
   addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();

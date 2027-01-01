@@ -121,3 +121,15 @@ html.dark .dh-life-item{background:rgba(255,255,255,.03)}
 .dh-mood-row{display:flex;gap:8px;justify-content:center}
 .dh-mood{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--h-gold);background:transparent;font-size:14px;font-weight:700}
 @media(max-width:480px){.dh-stage{min-height:260px}.dh-avatar{height:220px;max-width:150px}.dh-welcome h1{font-size:26px}.dh-clock{font-size:38px}.dh-quick{grid-template-columns:repeat(2,1fr)}.dh-pair{grid-template-columns:1fr}}
+
+/* Character framing correction: keep the full illustration visible and grounded. */
+.dh-stage{isolation:isolate;overflow:hidden}
+.dh-avatar{height:clamp(210px,30vw,300px);max-width:clamp(138px,20vw,184px);bottom:0;display:flex;align-items:flex-end;justify-content:center}
+.dh-figure{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.dh-figure .tn,.dh-figure .av-svg,.dh-figure .av-custom{width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center bottom}
+.dh-stage.has-scene .dh-avatar{bottom:0}
+@media(max-width:480px){.dh-stage{min-height:250px}.dh-avatar{height:clamp(190px,54vw,235px);max-width:145px}.side-left .dh-welcome{margin-left:0}.dh-welcome{max-width:68%}}
+@media(max-width:360px){.dh-welcome{max-width:62%}.dh-avatar{max-width:126px;height:190px}.dh-bubble{max-width:105px;font-size:11px}}
+
+/* V4 editorial polish: scoped to the existing Home overlay. */
+.dh{max-width:860px;gap:14px}.dh-card{min-width:0;overflow-wrap:anywhere;border-radius:20px}.dh-stage{isolation:isolate}.dh-welcome{overflow-wrap:anywhere}.dh-clock{font-size:clamp(27px,7vw,46px)}.dh-card h3{letter-spacing:-.025em}.dh button:focus-visible,.dh input:focus-visible,.d3-wellness-dialog button:focus-visible,.d3-wellness-card:focus-visible{outline:2px solid #c6a365;outline-offset:3px}.dh-link,.dh-life-btn{min-height:44px}.dh-meter u{max-width:100%}.dh-summary .dh-empty{margin-top:8px}.dh-pair>*{min-width:0}html.dark .dh{--h-card:#171512;--h-line:rgba(218,184,112,.25)}@media(max-width:360px){.dh{padding-inline:10px}.dh-welcome{padding-inline:12px}.dh-clock{font-size:27px}.dh-stage{min-height:245px}.dh-avatar{max-width:125px}}

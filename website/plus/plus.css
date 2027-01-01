@@ -88,3 +88,115 @@ button{transition:transform .18s cubic-bezier(.2,.9,.3,1.4),filter .2s,backgroun
 button{transition:transform .15s,filter .15s}button:active{transform:scale(.97);filter:brightness(1.12)}
 .d3-gloss,[class*="rounded-2xl"],[class*="rounded-3xl"]{background-image:linear-gradient(160deg,rgba(246,229,176,.10),rgba(255,255,255,0) 42%);box-shadow:inset 0 1px 0 rgba(246,229,176,.18)}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* ====== 3 DEV Premium Overlay Enhancements ====== */
+
+/* ---- Finance: promote summary/balance card to top ---- */
+/* The Finance module renders a header then content; use flex ordering to promote the first financial summary */
+.finance-root, [data-module="finance"], .finance-container {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.finance-summary, .finance-balance-card, .finance-overview {
+  order: -1 !important;
+  margin-bottom: 12px !important;
+}
+
+/* ---- Lifestyle: Pinterest-inspired masonry presentation ---- */
+.lifestyle-grid, .lifestyle-cards {
+  display:block !important;
+  column-count:2;
+  column-gap:12px;
+  padding:12px !important;
+}
+.lifestyle-grid > *, .lifestyle-cards > * {
+  display:inline-block !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  break-inside:avoid;
+  margin:0 0 12px !important;
+  border-radius:16px !important;
+  overflow:hidden !important;
+  transition:transform .28s ease, box-shadow .28s ease !important;
+}
+.lifestyle-grid > *:hover, .lifestyle-cards > *:hover {
+  transform:translateY(-3px) !important;
+  box-shadow:0 12px 24px -8px rgba(184,145,84,.3) !important;
+}
+@media(min-width:760px){
+  .lifestyle-grid, .lifestyle-cards { column-count:3; column-gap:16px; }
+}
+@media(max-width:360px){
+  .lifestyle-grid, .lifestyle-cards { column-count:1; }
+}
+
+/* ---- Settings: Privacy & Security section ---- */
+.privacy-security-section {
+  margin-top: 16px !important;
+  padding: 16px !important;
+  border-radius: 16px !important;
+  background: rgba(255,253,248,0.05) !important;
+  border: 1px solid rgba(184,145,84,0.22) !important;
+}
+.privacy-security-section h3 {
+  color: #d4af63 !important;
+  font-weight: 700 !important;
+  margin-bottom: 8px !important;
+}
+
+
+/* Accessibility and low-motion polish */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid #d9b45b;outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+
+/* Lifestyle: scoped Pinterest-like waterfall cards using the module's existing card markup */
+html.d3-lifestyle-active main .grid[class*="grid-cols-"]{
+  display:block!important;column-count:2;column-gap:14px;
+}
+html.d3-lifestyle-active main .grid[class*="grid-cols-"]>[class*="rounded-3xl"]{
+  display:inline-block!important;width:100%!important;box-sizing:border-box;
+  break-inside:avoid;margin:0 0 14px!important;vertical-align:top;
+  border-radius:22px!important;transition:transform .28s ease,box-shadow .28s ease!important;
+}
+html.d3-lifestyle-active main .grid[class*="grid-cols-"]>[class*="rounded-3xl"]:hover{
+  transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(184,145,84,.55);
+}
+@media(min-width:760px){
+ html.d3-lifestyle-active main .grid[class*="grid-cols-"]{column-count:3;column-gap:16px}
+}
+@media(max-width:360px){
+ html.d3-lifestyle-active main .grid[class*="grid-cols-"]{column-count:1}
+}
+.d3-privacy-section{margin:16px 0!important;padding:16px!important;border-radius:18px!important;background:linear-gradient(135deg,rgba(255,253,248,.07),rgba(184,145,84,.07))!important;border:1px solid rgba(184,145,84,.28)!important;box-shadow:0 14px 32px -26px rgba(184,145,84,.7)}
+.d3-privacy-section button{min-height:46px;transition:transform .2s ease,background .2s ease}
+.d3-privacy-section button:active{transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){html.d3-lifestyle-active main .grid[class*="grid-cols-"]>[class*="rounded-3xl"]{transition:none!important}}
+
+/* 3 DEV clean, responsive finish */
+:root{--d3-gold-soft:rgba(184,145,84,.14)}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #d8b66f!important;outline-offset:3px!important}
+@media(max-width:640px){
+  main{min-width:0!important;overflow-x:clip!important}
+  main [class*="grid-cols-"]{min-width:0}
+  main input,main select,main textarea{max-width:100%;min-width:0}
+  main button{touch-action:manipulation}
+}
+@media(min-width:641px){main{scroll-margin-top:18px}}
+/* Reduce expensive glass effects on narrow/low-power displays while retaining the premium surface. */
+@media(max-width:480px){
+  .d3-card,.dh-card,.d3-overlay,.dh-sheet{backdrop-filter:blur(8px)!important}
+}
+@media(prefers-reduced-motion:reduce){.d3-wellness-card,.d3-wellness-dialog,.d3-breath-orb{animation:none!important;transition:none!important}}
+
+/* V5: accessible settings actions, scoped to the existing privacy panel. */
+.d3-privacy-section button { min-height:44px; }
+.d3-settings-action { display:block;width:100%;margin-top:12px;padding:12px 16px;border:1px solid #a88b55;border-radius:12px;background:transparent;color:inherit;text-align:left;font-weight:600; }
+html:not(.dark) .d3-privacy-section h3,html:not(.dark) .d3-privacy-section button,html:not(.dark) .d3-privacy-section p {color:#49371f!important;}
+.d3-privacy-section button:focus-visible {outline:2px solid #b58b40;outline-offset:3px;}

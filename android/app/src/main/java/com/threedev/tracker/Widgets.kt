@@ -54,8 +54,8 @@ object Widgets {
         when (layout) {
             R.layout.widget_dash -> {
                 v.setTextViewText(R.id.open, "3 DEV · " + SimpleDateFormat("d MMM", Locale.getDefault()).format(now))
-                v.setTextViewText(R.id.fin, if (fresh) "In ₹${s.optLong("income")}   Out ₹${s.optLong("expense")}" else "Open app to refresh")
-                v.setTextViewText(R.id.net, if (fresh) "Net today ₹${s.optLong("income") - s.optLong("expense")}" else "")
+                v.setTextViewText(R.id.fin, if (fresh) "In ₹${s.optDouble("income", 0.0)}   Out ₹${s.optDouble("expense", 0.0)}" else "Open app to refresh")
+                v.setTextViewText(R.id.net, if (fresh) "Net today ₹${s.optDouble("income", 0.0) - s.optDouble("expense", 0.0)}" else "")
             }
             R.layout.widget_full -> {
                 v.setTextViewText(R.id.open, "3 DEV · " + SimpleDateFormat("d MMM", Locale.getDefault()).format(now))
@@ -65,32 +65,32 @@ object Widgets {
             R.layout.widget_focus -> {
                 val done = if (fresh) s.optInt("done") else 0
                 val total = if (fresh) s.optInt("tasks") else 0
-                v.setTextViewText(R.id.progress, "$done / $total tasks")
+                v.setTextViewText(R.id.progress, if (fresh) "$done / $total tasks" else "Open app to refresh")
                 v.setTextViewText(R.id.next, if (fresh) (s.optString("taskList").lineSequence().firstOrNull()?.ifEmpty { "No tasks today" } ?: "No tasks today") else "Open app to refresh")
                 v.setOnClickPendingIntent(R.id.open, PendingIntent.getActivity(c, 2, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             }
             R.layout.widget_finance -> {
-                v.setTextViewText(R.id.inout, if (fresh) "In ₹${s.optLong("income")}   Out ₹${s.optLong("expense")}" else "Open app to refresh")
-                v.setTextViewText(R.id.net, if (fresh) "Net today ₹${s.optLong("income") - s.optLong("expense")}" else "")
+                v.setTextViewText(R.id.inout, if (fresh) "In ₹${s.optDouble("income", 0.0)}   Out ₹${s.optDouble("expense", 0.0)}" else "Open app to refresh")
+                v.setTextViewText(R.id.net, if (fresh) "Net today ₹${s.optDouble("income", 0.0) - s.optDouble("expense", 0.0)}" else "")
                 v.setOnClickPendingIntent(R.id.open, PendingIntent.getActivity(c, 3, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             }
             R.layout.widget_habit -> {
                 val kept = if (fresh) s.optInt("habitsKept") else 0
                 val total = if (fresh) s.optInt("habits") else 0
-                v.setTextViewText(R.id.kept, "$kept / $total kept")
+                v.setTextViewText(R.id.kept, if (fresh) "$kept / $total kept" else "Open app to refresh")
                 v.setOnClickPendingIntent(R.id.open, PendingIntent.getActivity(c, 4, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             }
             R.layout.widget_mood -> {
-                val mood = if (fresh) s.optInt("mood", 4) else 4
-                val emoji = when (mood) { 1 -> "😞"; 2 -> "😕"; 3 -> "😐"; 4 -> "🙂"; 5 -> "😄"; else -> "🙂" }
+                val mood = if (fresh) s.optInt("mood", 0) else 0
+                val emoji = when (mood) { 1 -> "😞"; 2 -> "😕"; 3 -> "😐"; 4 -> "🙂"; 5 -> "😄"; else -> "—" }
                 v.setTextViewText(R.id.mood, emoji)
-                v.setTextViewText(R.id.label, "Mood ${mood}/5")
+                v.setTextViewText(R.id.label, if (mood in 1..5) "Mood ${mood}/5" else "No mood logged")
                 v.setOnClickPendingIntent(R.id.open, PendingIntent.getActivity(c, 5, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             }
             R.layout.widget_water -> {
                 val ml = if (fresh) s.optInt("waterMl") else 0
                 val goal = if (fresh) s.optInt("waterGoal", 4000) else 4000
-                v.setTextViewText(R.id.progress, "$ml / $goal ml")
+                v.setTextViewText(R.id.progress, if (fresh) "$ml / $goal ml" else "Open app to refresh")
                 v.setOnClickPendingIntent(R.id.add, PendingIntent.getActivity(c, 6, Intent(c, QuickAddActivity::class.java).putExtra("prefix", "Log water: ").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE))
                 v.setOnClickPendingIntent(R.id.open, PendingIntent.getActivity(c, 7, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             }
